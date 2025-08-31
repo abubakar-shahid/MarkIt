@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="departments">
+        <item>Civil Engineering</item>
+        <item>Computer Science</item>
+        <item>Cybersecurity</item>
+        <item>Data Science</item>
+        <item>Electrical Engineering</item>
+        <item>Science and Humanities</item>
+        <item>Software Engineering</item>
+    </string-array>
+    <string-array name="time_periods">
+        <item>This Week</item>
+        <item>Custom Range</item>
+    </string-array>
+</resources>

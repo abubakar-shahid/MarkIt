@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Base gradient -->
+    <item>
+        <shape>
+            <gradient
+                android:angle="135"
+                android:endColor="@color/splash_gradient_end"
+                android:centerColor="@color/splash_gradient_middle"
+                android:startColor="@color/splash_gradient_start"
+                android:type="linear" />
+        </shape>
+    </item>
+
+    <!-- Decorative circles -->
+    <item>
+        <shape android:shape="oval">
+            <size android:width="300dp" android:height="300dp" />
+            <gradient
+                android:type="radial"
+                android:gradientRadius="150dp"
+                android:startColor="@color/circle_color1"
+                android:endColor="#00FFFFFF" />
+        </shape>
+    </item>
+
+    <!-- Top right decorative element -->
+    <item android:right="-100dp" android:top="-50dp">
+        <shape android:shape="oval">
+            <size android:width="200dp" android:height="200dp" />
+            <gradient
+                android:type="radial"
+                android:gradientRadius="100dp"
+                android:startColor="@color/circle_color2"
+                android:endColor="#00FFFFFF" />
+        </shape>
+    </item>
+
+    <!-- Bottom left decorative element -->
+    <item android:left="-80dp" android:bottom="-80dp">
+        <shape android:shape="oval">
+            <size android:width="250dp" android:height="250dp" />
+            <gradient
+                android:type="radial"
+                android:gradientRadius="125dp"
+                android:startColor="@color/circle_color2"
+                android:endColor="#00FFFFFF" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MarkIt</string>
+    <string name="welcome_message">Welcome to MarkIt</string>
+    <string name="profile_setup">Profile Setup</string>
+    <string name="save">Save</string>
+    <string name="full_name">Full Name</string>
+    <string name="email">University Email</string>
+    <string name="department">Department</string>
+    <string name="schedule">Weekly Schedule</string>
+    <string name="start_time">Start Time</string>
+    <string name="end_time">End Time</string>
+    <string name="day_off">Day Off</string>
+</resources>

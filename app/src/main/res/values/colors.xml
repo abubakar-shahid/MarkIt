@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#1E88E5</color>
+    <color name="primary_dark">#1565C0</color>
+    <color name="primary_light">#64B5F6</color>
+    <color name="accent">#FFC107</color>
+    <color name="splash_background">#E8EEF1</color>
+    <color name="splash_gradient_start">#E6EEF5</color>
+    <color name="splash_gradient_middle">#C9DFF0</color>
+    <color name="splash_gradient_end">#A5C6E1</color>
+    <color name="splash_accent">#2B5876</color>
+    <color name="splash_accent_light">#4B7793</color>
+    <color name="white_background">#FFFFFF</color>
+    <color name="circle_color1">#80FFFFFF</color>
+    <color name="circle_color2">#40FFFFFF</color>
+    <color name="text_color">#0D47A1</color>
+    <color name="secondary_text">#757575</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="gradient_start">#1A237E</color>
+    <color name="gradient_center">#0D47A1</color>
+    <color name="gradient_end">#01579B</color>
+    <color name="accent_blue">#448AFF</color>
+    <color name="accent_light">#40C4FF</color>
+    <color name="glow_color">#80FFFFFF</color>
+    <color name="card_color">#FFFFFF</color>
+    <color name="background">#FFFFFF</color>
+    <color name="text_primary">#212121</color>
+    <color name="divider">#BDBDBD</color>
+    <color name="scrim">#B3000000</color>
+    <color name="table_border">#E9ECEF</color>
+    <color name="table_header_bg">@color/primary</color>
+    <color name="table_row_bg">#F8F9FA</color>
+    <color name="table_row_alt">#FFFFFF</color>
+    <color name="holiday_color">#FF9800</color>
+</resources>
