@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#1E88E5</color>
+    <color name="primary_dark">#1565C0</color>
+    <color name="primary_light">#64B5F6</color>
+    <color name="accent">#FFC107</color>
+    <color name="splash_background">#E8EEF1</color>
+    <color name="splash_gradient_start">#E6EEF5</color>
+    <color name="splash_gradient_middle">#C9DFF0</color>
+    <color name="splash_gradient_end">#A5C6E1</color>
+    <color name="splash_accent">#2B5876</color>
+    <color name="splash_accent_light">#4B7793</color>
+    <color name="white_background">#FFFFFF</color>
+    <color name="circle_color1">#80FFFFFF</color>
+    <color name="circle_color2">#40FFFFFF</color>
+    <color name="text_color">#0D47A1</color>
+    <color name="secondary_text">#757575</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="gradient_start">#1A237E</color>
+    <color name="gradient_center">#0D47A1</color>
+    <color name="gradient_end">#01579B</color>
+    <color name="accent_blue">#448AFF</color>
+    <color name="accent_light">#40C4FF</color>
+    <color name="glow_color">#80FFFFFF</color>
+    <color name="card_color">#FFFFFF</color>
+    <color name="background">#FFFFFF</color>
+    <color name="text_primary">#212121</color>
+    <color name="divider">#BDBDBD</color>
+    <color name="scrim">#B3000000</color>
+</resources>
+
+					----------------------------------------------------------------------------------------------
+
+ok great!
+
+now we have to add a functionality to mark the attendance of the user as absent if he do not mark the attendance for the specific day on which he had to attend. this will be figured out when the user opens the application, we will check his record that what date did he last marked his attendance. after that date, if he has any working day according to his saved profile, that day will be marked absent and the absent/present/pending status will be shown in the weekly attendance table.. pending will be shown when the user has currently checked in but not checked out yet. it will be changed to present once the user chekcs out for that day.
+
+					----------------------------------------------------------------------------------------------
+
+"Mark Absent"
+When any user do not check-in for any specific working day which he has in his schedule, he will be automatically marked absent for that day.
+Implementation: When the user opens the application, the last date that he checked-in will be fetched and it will check that after that date if there was any working day and he did not attend that. If yes, he will be marked absent for all such days otherwise nothing will happen. If there was any official or public hoilday on that day, he will not be marked absent. Rather, he will be marked "Holiday" and this will not count in the stats.
+
+"Add Public/Official Holiday"
+The user can add an official/public holiday in the record so that not attending that day will not effect his stats.
+Implementation: There will be a button on the dashboard "Add Holiday" that will prompt a calendar where the user can select a specific date which will saved in the database.
+
+"CheckIn->CheckOut->Marked"
+Initially, the attendance button will be "Check In". Once the user checks in by clicking it, it will become "Check Out". When the user again clicks it, it will become "Marked". Now the user is not allowed to mark a new attendance. When the user opens the application, we will check that if the current date is not the last marked date, then the button will be "Check In" otherwise "Marked". If the user deletes attendance record for today, the button will become "Check In" automatically.
+
+"Attendance Table"
+There should be a table that will show the timing details of the attendances.
+Implementation: Currently, there is a single table named "Weekly Attendance". Rename it to Attendance Record". Add another column named "Status" that will contain the values "Present/Absent/Pending". When the user checks in, the status will be Pending, and will become Present when the user checks out.
+
+"Stats"
+The stats will contain the fields: Hours Required, Hours Completed, Hours Balance, Average Hours, Total Absents, Total Presents, Total Official/Public Holidays.
+Implementation: Currently, we have the first 3 only. Implement the remaining and make sure that the calculations are done accurately.
+
+"Sorting"
+There will be only 2 options for the sorting: "This Week" and "Custom Range".
+Implementation: "This Week" will show only the stats of the current ongoing week. While the "Custom Range" will allow the user to select the specific dates.
+
+"Download the Report"
+The user can download stats report for the selected time period.
+Implementation: There will be a yellow color button in the Stats panel on top right corner "Download Report". When the user clicks this button, it will prompt the user to select the date range. Then it will download the report for the selected time range that will contain all those details that are mentioned in the Stats. Additionaly, the report will also contain the download day, date and time. The name of the download file will be in the format "AttendanceRecord_CurrentDate_CurrentTime".
+
+"Tip"
+There should be a short note telling about the working of "Hours Balance".
+Implementation: Add a paragragh below the Stats panel "Tip: Red Balance Hours represent time deffeciency, Green Balance Hours represent time effeciency".
+
+					----------------------------------------------------------------------------------------------
+
+-> When the user clicks the "Check In" button, the button becomes "Check Out". On this action, the status in the "Attendance Record" table for the current date should become "Pending" rather than "Present".
+-> Improvements in the UI of "Statistics" Panel:
+	=> The "Download" button should be in lower right corner of the panel.
+	=> In the second row of the panel, the styling of "Total Absents" is inconsistent.
+	=> The button "This Week" seems to be simple text, while it is a drop down button. Improve its UI so that the user knows this is a filter button having multiple options.
+-> On deleting today's attendance record, the button "Marked" should become "Check In" automatically, while currently this happens when we reopen the application.
+-> The size of the "Check In" button and "Add Holiday" button should be consistent.
+
+
+
+
+
+

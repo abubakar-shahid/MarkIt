@@ -1,0 +1,43 @@
+-> When the user clicks the "Check In" button, the button becomes "Check Out". On this action, the status in the "Attendance Record" table for the current date should become "Pending" rather than "Present".
+-> Improvements in the UI of "Statistics" Panel:
+	=> The "Download" button should be in lower right corner of the panel.
+	=> In the second row of the panel, the styling of "Total Absents" is inconsistent.
+	=> The button "This Week" seems to be simple text, while it is a drop down button. Improve its UI so that the user knows this is a filter button having multiple options.
+-> On deleting today's attendance record, the button "Marked" should become "Check In" automatically, while currently this happens when we reopen the application.
+-> The size of the "Check In" button and "Add Holiday" button should be consistent.
+
+
+
+while (!cal.getTime().after(currentDate)) {
+                String dateStr = dateFormat.format(cal.getTime());
+                Log.d(TAG, "Checking date: " + dateStr);
+                if (isWorkingDay(cal)) {
+                    Log.d(TAG, dateStr + " is a working day");
+                    if (!isHoliday(dateStr)) {
+                        Log.d(TAG, dateStr + " is not a holiday");
+                        // Check if attendance exists
+                        cursor = db.query(TABLE_ATTENDANCE, null,
+                                COLUMN_DATE + "=?", new String[]{dateStr},
+                                null, null, null);
+                                
+                        if (cursor.getCount() == 0) {
+                            Log.d(TAG, "No attendance record found for " + dateStr);
+                            // Mark as absent
+                            String dayName = new SimpleDateFormat("EEEE", Locale.getDefault())
+                                .format(cal.getTime());
+                                
+                            insertAttendanceRecord(db, dateStr, dayName, null, null, 0, 
+                                AttendanceRecord.STATUS_ABSENT);
+                            Log.d(TAG, "Marked absent for " + dateStr);
+                        } else {
+                            Log.d(TAG, "Attendance record already exists for " + dateStr);
+                        }
+                        cursor.close();
+                    } else {
+                        Log.d(TAG, dateStr + " is a holiday");
+                    }
+                } else {
+                    Log.d(TAG, dateStr + " is not a working day");
+                }
+                cal.add(Calendar.DATE, 1);
+            }
